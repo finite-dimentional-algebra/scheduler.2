@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>チャット & 予定表 (PWA)</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="styles.css" />
+  <meta name="theme-color" content="#10b981"/>
+</head>
+<body>
+  <header class="app-header">
+    <h1 id="viewTitle">チャット</h1>
+    <nav class="month-nav hidden" id="monthNav">
+      <button id="prevMonthBtn" aria-label="前の月">←</button>
+      <span id="monthLabel"></span>
+      <button id="nextMonthBtn" aria-label="次の月">→</button>
+    </nav>
+  </header>
+
+  <main id="slider" class="slider">
+    <!-- View 1: Chat -->
+    <section class="view chat-view" aria-label="チャット画面">
+      <div id="messages" class="messages" role="log" aria-live="polite"></div>
+      <form id="chatForm" class="chat-form" autocomplete="off">
+        <input id="chatInput" class="chat-input" type="text" placeholder="メッセージを入力" required />
+        <button id="sendBtn" class="send-btn" type="submit">送信</button>
+      </form>
+    </section>
+
+    <!-- View 2: Calendar -->
+    <section class="view calendar-view" aria-label="カレンダー画面">
+      <div id="calendar" class="calendar"></div>
+    </section>
+  </main>
+
+  <!-- Pager dots -->
+  <div class="pager">
+    <button class="dot active" data-index="0" aria-label="チャットへ"></button>
+    <button class="dot" data-index="1" aria-label="カレンダーへ"></button>
+  </div>
+
+  <!-- Modal for events -->
+  <dialog id="eventDialog" class="event-dialog">
+    <form method="dialog" class="event-dialog__inner">
+      <header>
+        <h2 id="dialogTitle">予定</h2>
+      </header>
+      <div class="event-list" id="eventList"></div>
+      <div class="event-form-row">
+        <input id="eventText" type="text" placeholder="予定を入力" />
+        <button id="addEventBtn" type="button">追加</button>
+      </div>
+      <menu class="dialog-menu">
+        <button value="cancel">閉じる</button>
+      </menu>
+    </form>
+  </dialog>
+
+  <script src="app.js" defer></script>
+</body>
+</html>
